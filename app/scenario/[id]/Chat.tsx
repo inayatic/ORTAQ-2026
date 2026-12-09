@@ -42,6 +42,7 @@ export default function Chat(p: Props) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [ctx, setCtx] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [goal, setGoal] = useState(false);
@@ -59,6 +60,13 @@ export default function Chat(p: Props) {
   useEffect(() => {
     try {
       sessionStorage.removeItem(`ortaq:hints:${p.scenarioId}`);
+    } catch {}
+  }, [p.scenarioId]);
+
+  // Новая попытка начинается с пустой «своей ситуации».
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem(`ortaq:ctx:${p.scenarioId}`);
     } catch {}
   }, [p.scenarioId]);
 
@@ -95,6 +103,7 @@ export default function Chat(p: Props) {
           level: p.level,
           lang: p.lang,
           messages: history,
+          ctx: ctx.trim() || undefined,
         }),
       });
       if (!res.ok || !res.body) {
@@ -168,6 +177,30 @@ export default function Chat(p: Props) {
           <b>{t.goal}:</b> {p.goal}
         </p>
       </details>
+
+      {turns === 0 && (
+        <details className="mt-3 rounded-xl border border-slate-200 bg-white p-3 text-sm">
+          <summary className="cursor-pointer font-medium">{t.ctx_title}</summary>
+          <label className="sr-only" htmlFor="ctx">
+            {t.ctx_title}
+          </label>
+          <textarea
+            id="ctx"
+            value={ctx}
+            maxLength={500}
+            rows={3}
+            placeholder={t.ctx_ph}
+            onChange={(e) => {
+              setCtx(e.target.value);
+              try {
+                sessionStorage.setItem(`ortaq:ctx:${p.scenarioId}`, e.target.value);
+              } catch {}
+            }}
+            className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3"
+          />
+          <p className="mt-1 text-xs text-slate-600">{t.ctx_note}</p>
+        </details>
+      )}
 
       <div aria-live="polite" className="mt-3 min-h-40 space-y-3">
         {messages.length === 0 && (

@@ -107,5 +107,8 @@
   "hint_hide": "Hide hint",
   "your_reply": "Your reply",
   "finish_review": "Finish and get review",
-  "send_reply": "Send reply"
+  "send_reply": "Send reply",
+  "ctx_title": "Your own situation (optional)",
+  "ctx_ph": "For example: the landlord says he will deduct for cleaning, I have no contract, our messages are in a messenger. Don't write real names or phone numbers.",
+  "ctx_note": "The counterpart will adapt to your details. Legal norms in the review still come only from the reference."
 }

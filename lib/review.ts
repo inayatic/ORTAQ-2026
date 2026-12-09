@@ -62,14 +62,14 @@ export const fallbackReview = (lang: Lang): Review => ({
   next_steps: [],
 });
 
-export async function generateReview(s: Scenario, lang: Lang, messages: Message[]) {
+export async function generateReview(s: Scenario, lang: Lang, messages: Message[], ctx?: string) {
   const facts = legalFacts(s);
   const transcript = messages.map((m) => `${m.role === "user" ? "Студент" : s.character.name}: ${m.content}`).join("\n");
   try {
     // chatJson уже делает один повтор при невалидном ответе
     const schema = makeReviewSchema(s.mistake_tags.map((t) => t.id));
     const raw = await chatJson([{ role: "user", content: transcript }], schema, {
-      system: buildReviewPrompt(s, lang, facts),
+      system: buildReviewPrompt(s, lang, facts, ctx),
       mock: process.env.LLM_MOCK === "true" ? demoReview(s, messages, facts) : undefined,
     });
     return { review: sanitize(raw, facts, lang, messages, s.success_criteria.map((c) => c.ru)), fallback: false };

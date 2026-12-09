@@ -25,11 +25,15 @@ export default function ReviewView({ scenarioId, lang, level, t, labels }: { sce
       try {
         hints = sessionStorage.getItem(`ortaq:hints:${scenarioId}`) === "1";
       } catch {}
+      let ctx = "";
+      try {
+        ctx = sessionStorage.getItem(`ortaq:ctx:${scenarioId}`) ?? "";
+      } catch {}
       try {
         const res = await fetch("/api/review", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ scenarioId, lang, level, hints, messages }),
+          body: JSON.stringify({ scenarioId, lang, level, hints, messages, ctx: ctx || undefined }),
         });
         if (!res.ok) throw new Error();
         const data = await res.json();

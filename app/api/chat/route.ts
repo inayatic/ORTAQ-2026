@@ -11,6 +11,7 @@ const body = z.object({
   level: z.enum(LEVELS),
   lang: z.enum(LANGS),
   messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string() })).min(1).max(40),
+  ctx: z.string().max(500).optional(),
 });
 
 const fail = (error: string, status: number) => Response.json({ error }, { status });
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
 
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail("bad_request", 400);
-  const { scenarioId, level, lang, messages } = parsed.data;
+  const { scenarioId, level, lang, messages, ctx } = parsed.data;
 
   const scenario = getScenario(scenarioId);
   if (!scenario) return fail("unknown_scenario", 404);
@@ -29,13 +30,14 @@ export async function POST(req: Request) {
 
   const userMsgs = messages.filter((m) => m.role === "user");
   if (userMsgs.length > scenario.max_turns) return fail("turn_limit", 400);
+  if (ctx?.trim() && checkInput(ctx)) return fail("injection", 400);
   for (const m of userMsgs) {
     const e = checkInput(m.content);
     if (e) return fail(e, 400);
   }
 
   // Берём первый кусок до ответа, чтобы сбой провайдера вернуть статусом, а не обрывом потока.
-  const it = chat(messages, { system: buildCharacterPrompt(scenario, level, lang), mock: demoReplies(scenario, lang) })[Symbol.asyncIterator]();
+  const it = chat(messages, { system: buildCharacterPrompt(scenario, level, lang, ctx), mock: demoReplies(scenario, lang) })[Symbol.asyncIterator]();
   let r: IteratorResult<string>;
   try {
     r = await it.next();
