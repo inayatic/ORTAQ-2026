@@ -35,7 +35,7 @@ export async function POST(req: Request) {
   }
 
   // Берём первый кусок до ответа, чтобы сбой провайдера вернуть статусом, а не обрывом потока.
-  const it = chat(messages, { system: buildCharacterPrompt(scenario, level, lang), mock: demoReplies(scenario) })[Symbol.asyncIterator]();
+  const it = chat(messages, { system: buildCharacterPrompt(scenario, level, lang), mock: demoReplies(scenario, lang) })[Symbol.asyncIterator]();
   let r: IteratorResult<string>;
   try {
     r = await it.next();

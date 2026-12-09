@@ -101,50 +101,50 @@
   "hints": [
     {
       "tip": {
-        "ru": "Скажите, что случилось и чего хотите.",
-        "kk": "Не болғанын және не қалайтыныңызды айтыңыз.",
-        "en": "Say what happened and what you want."
+        "ru": "Начните с фактов: когда купили, что не так с товаром, есть ли чек. И сразу назовите требование — возврат денег, а не «посмотрите, что можно сделать».",
+        "kk": "Фактілерден бастаңыз: қашан сатып алдыңыз, тауардың несі дұрыс емес, чегіңіз бар ма. Талабыңызды бірден айтыңыз — «бір нәрсе істеңізші» емес, ақшаны қайтару.",
+        "en": "Start with the facts: when you bought it, what's wrong with the item, whether you have the receipt. And state your demand right away — a refund, not \"see what you can do\"."
       },
       "phrase": {
-        "ru": "Здравствуйте. То, что я купил(а), не соответствует описанию. Хочу вернуть деньги.",
-        "kk": "Сәлеметсіз бе. Сатып алған тауарым сипаттамаға сәйкес келмейді. Ақшамды қайтарғым келеді.",
-        "en": "Hello. What I bought doesn't match the description. I'd like my money back."
+        "ru": "Здравствуйте. Я купил(а) у вас этот товар, чек у меня есть. Товар не соответствует описанию. Прошу вернуть деньги.",
+        "kk": "Сәлеметсіз бе. Мен бұл тауарды сіздерден сатып алдым, чегім бар. Тауар сипаттамасына сәйкес келмейді. Ақшамды қайтаруды сұраймын.",
+        "en": "Hello. I bought this item from you and I have the receipt. It doesn't match its description. I'm asking for a refund."
       }
     },
     {
       "tip": {
-        "ru": "Не спорьте про «акцию»: спросите, где это написано.",
-        "kk": "«Акция» туралы таласпаңыз: бұл қай жерде жазылғанын сұраңыз.",
-        "en": "Don't argue about the \"promotion\": ask where it says that."
+        "ru": "Не спорьте про акцию — переведите разговор на закон. Скидка не лишает вас прав потребителя, если о недостатке вас не предупредили. Попросите показать этот пункт письменно.",
+        "kk": "Акция туралы дауласпаңыз — әңгімені заңға бұрыңыз. Егер кемшілік туралы ескертпесе, жеңілдік тұтынушы құқығыңыздан айырмайды. Сол тармақты жазбаша көрсетуді сұраңыз.",
+        "en": "Don't argue about the sale — move the conversation to the law. A discount doesn't take away your consumer rights if you weren't warned about the defect. Ask to see that clause in writing."
       },
       "phrase": {
-        "ru": "А где в условиях акции сказано, что возврата нет? Пришлите, пожалуйста, этот пункт. Мне нужен возврат денег, не замена.",
-        "kk": "Акция шарттарында қайтаруға болмайтыны қай жерде жазылған? Сол тармақты жіберіңізші. Маған ауыстыру емес, ақшаны қайтару керек.",
-        "en": "Where do the promotion terms say there are no refunds? Please send me that clause. I need my money back, not a replacement."
+        "ru": "Скидка не лишает меня прав потребителя: о том, что товар не соответствует описанию, меня не предупреждали. Покажите, пожалуйста, письменно, где в условиях акции сказано обратное. Моё требование — возврат денег.",
+        "kk": "Жеңілдік мені тұтынушы құқығымнан айырмайды: тауардың сипаттамаға сәйкес келмейтіні туралы маған ескертпеді. Акция шарттарында керісінше жазылған жерін жазбаша көрсетіңізші. Менің талабым — ақшаны қайтару.",
+        "en": "A discount doesn't take away my consumer rights: I wasn't told the item didn't match its description. Please show me in writing where the promotion terms say otherwise. My demand is a refund."
       }
     },
     {
       "tip": {
-        "ru": "Если отказывают, попросите ответ письменно, с причиной.",
-        "kk": "Бас тартса, жауапты жазбаша, себебімен беруін сұраңыз.",
-        "en": "If they refuse, ask for the answer in writing, with the reason."
+        "ru": "«Ожидайте» — способ потянуть время. Ваше требование должно остаться на бумаге: попросите принять письменное заявление с отметкой о дате или дать номер обращения.",
+        "kk": "«Күтіңіз» — уақытты созудың тәсілі. Талабыңыз қағазға түсуі керек: жазбаша өтінішті күні көрсетілген белгімен қабылдауды немесе өтініш нөмірін беруді сұраңыз.",
+        "en": "\"Please wait\" is a way to stall. Your demand needs to be on paper: ask them to accept a written request with a dated acknowledgement, or to give you a request number."
       },
       "phrase": {
-        "ru": "Хорошо, тогда напишите, пожалуйста, отказ письменно и укажите причину.",
-        "kk": "Жақсы, онда бас тартуыңызды жазбаша түрде, себебін көрсетіп жіберіңіз.",
-        "en": "All right, then please send the refusal in writing and state the reason."
+        "ru": "Хорошо. Тогда примите, пожалуйста, моё письменное заявление о возврате денег и поставьте отметку о принятии с датой. Или назовите номер обращения и кто за него отвечает.",
+        "kk": "Жақсы. Онда ақшаны қайтару туралы жазбаша өтінішімді қабылдап, қабылданған күнін белгілеп беріңізші. Немесе өтініш нөмірін және оған кім жауапты екенін айтыңыз.",
+        "en": "All right. Then please accept my written refund request and mark it as received with today's date. Or give me the request number and the name of the person responsible."
       }
     },
     {
       "tip": {
-        "ru": "Назовите срок и скажите, куда обратитесь дальше.",
-        "kk": "Мерзімді атаңыз және әрі қарай қайда жүгінетініңізді айтыңыз.",
-        "en": "Name a deadline and say where you will go next."
+        "ru": "Бонус — это не возврат. Вежливо откажитесь, повторите требование, назовите срок и следующий шаг. Не соглашайтесь на замену, если вам нужны деньги.",
+        "kk": "Бонус — бұл ақшаны қайтару емес. Сыпайы түрде бас тартыңыз, талабыңызды қайталаңыз, мерзім мен келесі қадамды атаңыз. Сізге ақша керек болса, ауыстыруға келіспеңіз.",
+        "en": "A bonus is not a refund. Politely decline, repeat your demand, name a deadline and the next step. Don't accept a replacement if what you need is your money."
       },
       "phrase": {
-        "ru": "Жду ответ письменно в течение 5 рабочих дней. Если не получу, направлю вам претензию, а потом обращусь в уполномоченный орган по защите прав потребителей.",
-        "kk": "Жазбаша жауапты 5 жұмыс күні ішінде күтемін. Жауап болмаса, сізге шағым жолдаймын, содан кейін тұтынушылардың құқықтарын қорғау жөніндегі уәкілетті органға жүгінемін.",
-        "en": "I expect a written reply within 5 working days. If I don't get one, I'll send you a formal claim and then contact the consumer protection authority."
+        "ru": "Спасибо, но бонус меня не устраивает. Прошу вернуть деньги тем же способом, которым я платил(а). Жду письменный ответ в течение 5 рабочих дней. Если ответа не будет, направлю претензию и подам жалобу в уполномоченный орган по защите прав потребителей.",
+        "kk": "Рақмет, бірақ бонус маған сәйкес келмейді. Ақшаны мен қалай төлесем, солай қайтаруыңызды сұраймын. 5 жұмыс күні ішінде жазбаша жауап күтемін. Жауап болмаса, жазбаша талап (претензия) жіберіп, тұтынушылардың құқықтарын қорғау жөніндегі уәкілетті органға шағым түсіремін.",
+        "en": "Thank you, but a bonus doesn't work for me. Please refund the money the same way I paid. I expect a written reply within 5 working days. If I don't get one, I'll send a formal claim and file a complaint with the authority responsible for consumer protection."
       }
     }
   ],

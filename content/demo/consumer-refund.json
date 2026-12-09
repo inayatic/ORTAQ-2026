@@ -58,5 +58,25 @@
     "Отправьте претензию по шаблону и сохраните подтверждение отправки.",
     "Сохраните описание товара или курса, чек и переписку.",
     "Проверьте нормы по справке и при отказе обратитесь за консультацией."
+  ],
+  "replies_kk": [
+    "Сәлеметсіз бе. Бұл акциядағы тауар, акция шарттары бойынша қайтарылмайды.",
+    "Өтінішіңізді басқа бөлімге беремін. Күтіңіз, сізбен хабарласады.",
+    "Ақшаны қайтарудың орнына келесі сатып алуға бонус ұсына аламыз.",
+    "Өкінішке қарай, басқа ештеңе ұсына алмаймын. Бұл компанияның саясаты.",
+    "Сұрағыңыз қаралып жатыр, жауапты күтіңіз.",
+    "Өтінішіңізді тіркедім. Бұдан артық көмектесе алмаймын.",
+    "Талап етіп тұрғаныңызды көріп тұрмын. Өтініш тіркелді, жауап белгіленген мерзімде жазбаша келеді.",
+    "Бұл мәселе бойынша қосарым жоқ. Жаңа құжаттар болса, өтінішке тіркеп жіберіңіз."
+  ],
+  "replies_en": [
+    "Hello. This item was on sale, and under the terms of the promotion it can't be returned.",
+    "I'll pass your request on to another department. Please wait, someone will contact you.",
+    "We can offer you a bonus on your next purchase instead of a refund.",
+    "Unfortunately, I can't offer anything else. That's company policy.",
+    "Your request is being reviewed, please wait for a reply.",
+    "I've noted your request. There's nothing more I can do.",
+    "I see you're insisting. Your request has been registered, and you'll get a written reply within the established time.",
+    "There's nothing more to add on this. If you have new documents, attach them to your request."
   ]
 }

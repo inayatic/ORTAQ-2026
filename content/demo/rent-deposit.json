@@ -45,5 +45,25 @@
     "Составьте письменное заявление по шаблону и отправьте так, чтобы осталось подтверждение отправки.",
     "Сохраните переписку и подтверждения платежей.",
     "Проверьте нормы по справке и при необходимости обратитесь в юридическую клинику."
+  ],
+  "replies_kk": [
+    "Сәлеметсіз бе. Кепіл ақыны әзірге өзімде қалдырамын, бұл туралы кірген кезде айтқанбыз ғой.",
+    "Қазір қолымда құжат жоқ, бірақ ауызша келісім болған. Мен сөзімде тұратын адаммын, түсінесіз ғой.",
+    "Онсыз да тазалауға, жөндеуге шығыным бар. Мәселені қиындатпайық.",
+    "Мерзім әлі өткен жоқ қой. Шешкен соң өзім хабарласамын.",
+    "Жарайды, не істеуге болатынын қараймын. Бірақ уәде бермеймін.",
+    "Талап етсеңіз, ұсыныстарыңызды жіберіңіз, қарастырамын.",
+    "Жарайды, былай істейік: нақты не сұрайтыныңызды және қай күнге дейін екенін жазыңыз, мен әр тармақ бойынша жауап беремін.",
+    "Қосарым жоқ, бәрін жазбаша жіберіңіз, қараймын."
+  ],
+  "replies_en": [
+    "Hello. I'll hold on to the deposit for now — we talked about this when you moved in.",
+    "I don't have any documents on me, but it was a verbal agreement. I'm a man of my word, you understand.",
+    "I already have cleaning and repair costs. Let's not make this complicated.",
+    "Well, the time isn't up yet. I'll get back to you when I've decided.",
+    "Fine, I'll see what I can do. But I'm not promising anything.",
+    "If you insist, send me your proposals and I'll consider them.",
+    "All right, let's do this: write down exactly what you're asking for and by what date, and I'll reply point by point.",
+    "I have nothing more to add. Send everything in writing and I'll take a look."
   ]
 }

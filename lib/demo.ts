@@ -1,11 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Message } from "./llm";
+import type { Lang } from "./i18n";
 import type { Review } from "./review";
 import type { Scenario } from "./scenarios";
 
 type Demo = {
   replies: string[];
+  replies_kk?: string[];
+  replies_en?: string[];
   criteria: { keywords: string[]; good: string; bad: string; problem: string; better: string; tag: string }[];
   next_steps: string[];
 };
@@ -13,7 +16,10 @@ type Demo = {
 const load = (s: Scenario): Demo =>
   JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/demo", `${path.basename(s.id)}.json`), "utf8"));
 
-export const demoReplies = (s: Scenario) => load(s).replies;
+export const demoReplies = (s: Scenario, lang: Lang = "ru") => {
+  const d = load(s);
+  return (lang === "kk" ? d.replies_kk : lang === "en" ? d.replies_en : undefined) ?? d.replies;
+};
 
 /** Демо без ИИ: балл по числу реплик студента с ключевыми словами; цитаты — реальные реплики студента. */
 export function demoReview(s: Scenario, messages: Message[], facts: string[] = []): Review {

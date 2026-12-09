@@ -58,5 +58,25 @@
     "Отправьте письменный запрос об условиях по шаблону.",
     "Зафиксируйте, что и когда вы уже выполнили.",
     "Проверьте нормы по справке и обратитесь за консультацией к юристу."
+  ],
+  "replies_kk": [
+    "Тыңда, бұл жұмыс емес, құнды тәжірибе. Бәріміз осылай бастағанбыз.",
+    "Шарт па? Қағаздың не керегі бар, біз өз адамдармыз ғой.",
+    "Әзірге ақы төлей алмаймыз, бірақ саған керемет ұсыным хат жазып беремін.",
+    "Сен сияқты тағылымдамашылар бізде көп. Қиындатпа, жарай ма?",
+    "Бұған кейін оралайық, қазір жұмыс көп.",
+    "Жарайды, нені рәсімдеуге болатынын ойланып көремін. Бірақ бүгін емес.",
+    "Жақсы, нақты нені рәсімдеу керек екенін жаз, мен кадр бөліміне беремін.",
+    "Қазір талқылай алатыным осы ғана. Тілектеріңді жазбаша жібер."
+  ],
+  "replies_en": [
+    "Look, this isn't a job, it's valuable experience. We all started like this.",
+    "A contract? Why do we need paperwork, we're all friends here.",
+    "We can't pay you for now, but I'll write you a great reference.",
+    "We have plenty of interns like you. Don't make it complicated, OK?",
+    "Let's come back to this later, I'm busy right now.",
+    "Fine, I'll think about what we can put on paper. But not today.",
+    "OK, write down exactly what you need formalised and I'll pass it on to HR.",
+    "That's all I can discuss right now. Send your requests in writing."
   ]
 }

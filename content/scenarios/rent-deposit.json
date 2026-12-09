@@ -89,50 +89,50 @@
   "hints": [
     {
       "tip": {
-        "ru": "Скажите коротко и ясно, чего вы хотите.",
-        "kk": "Не қалайтыныңызды қысқа және нақты айтыңыз.",
-        "en": "Say briefly and clearly what you want."
+        "ru": "Начните с фактов: квартира освобождена, ключи переданы. Требование должно быть конкретным: вернуть залог полностью.",
+        "kk": "Фактілерден бастаңыз: пәтер босатылды, кілттер тапсырылды. Талап нақты болуы керек: кепіл ақыны толық қайтару.",
+        "en": "Start with the facts: the flat is vacated, the keys are returned. Your demand must be specific: the full deposit back."
       },
       "phrase": {
-        "ru": "Здравствуйте. Квартира освобождена, прошу вернуть залог.",
-        "kk": "Сәлеметсіз бе. Пәтер босатылды, кепілақыны қайтаруды сұраймын.",
-        "en": "Hello. I have moved out of the flat and ask you to return the deposit."
+        "ru": "Здравствуйте. Я освободил(а) квартиру и вернул(а) ключи. Прошу вернуть залог полностью.",
+        "kk": "Сәлеметсіз бе. Мен пәтерді босатып, кілттерді қайтардым. Кепіл ақыны толық қайтаруыңызды сұраймын.",
+        "en": "Hello. I've moved out of the flat and returned the keys. Please return my deposit in full."
       }
     },
     {
       "tip": {
-        "ru": "Не принимайте «устную договорённость» на слово: попросите основание письменно.",
-        "kk": "«Ауызша келісімді» сөзге сеніп қабылдамаңыз: негіздемені жазбаша сұраңыз.",
-        "en": "Do not accept a \"verbal agreement\" at its word: ask for the reason in writing."
+        "ru": "Не принимайте «мы же говорили» на слово. Удержать залог можно только за конкретный ущерб, и это нужно обосновать. Попросите основание и расчёт письменно.",
+        "kk": "«Айтқанбыз ғой» дегенге сөзбен сенбеңіз. Кепіл ақыны тек нақты залал үшін ұстап қалуға болады және мұны негіздеу керек. Негізі мен есебін жазбаша сұраңыз.",
+        "en": "Don't take \"we talked about it\" on trust. A deposit can only be kept for specific damage, and that has to be justified. Ask for the grounds and the calculation in writing."
       },
       "phrase": {
-        "ru": "На каком основании вы удерживаете залог? Прошу письменно указать причину и расчёт суммы.",
-        "kk": "Кепілақыны қандай негізде ұстап отырсыз? Себебін және соманың есебін жазбаша көрсетуіңізді сұраймын.",
-        "en": "On what basis are you keeping the deposit? Please state the reason and the calculation in writing."
+        "ru": "Такой договорённости между нами не было. Если вы считаете, что вправе удержать залог, укажите, пожалуйста, письменно основание и расчёт суммы.",
+        "kk": "Арамызда мұндай келісім болған жоқ. Егер кепіл ақыны ұстап қалуға құқығым бар деп санасаңыз, негізі мен соманың есебін жазбаша көрсетіңізші.",
+        "en": "We had no such agreement. If you believe you have the right to keep the deposit, please state the grounds and the calculation in writing."
       }
     },
     {
       "tip": {
-        "ru": "Назовите срок конкретно, числом дней.",
-        "kk": "Мерзімді нақты, күн санымен атаңыз.",
-        "en": "Name a specific deadline, in days."
+        "ru": "Нет документа — нет и основания удерживать деньги. Убедитесь, что можете подтвердить передачу залога (перевод, расписка, переписка), и назовите срок числом дней.",
+        "kk": "Құжат жоқ болса, ақшаны ұстап қалуға негіз де жоқ. Кепіл ақыны бергеніңізді растай алатыныңызға көз жеткізіңіз (аударым, қолхат, хат алмасу) және мерзімді күн санымен атаңыз.",
+        "en": "No document means no grounds to keep the money. Make sure you can prove you paid the deposit (bank transfer, receipt, messages), and name a deadline as a number of days."
       },
       "phrase": {
-        "ru": "Прошу вернуть залог в течение 5 рабочих дней.",
-        "kk": "Кепілақыны 5 жұмыс күні ішінде қайтаруыңызды сұраймын.",
-        "en": "Please return the deposit within 5 working days."
+        "ru": "Раз письменной договорённости об удержании нет, то и оснований оставлять залог у себя нет. Передачу залога я могу подтвердить. Прошу вернуть его в течение 5 рабочих дней.",
+        "kk": "Ұстап қалу туралы жазбаша келісім болмағандықтан, кепіл ақыны өзіңізде қалдыруға негіз жоқ. Кепіл ақыны бергенімді растай аламын. Оны 5 жұмыс күні ішінде қайтаруыңызды сұраймын.",
+        "en": "Since there's no written agreement about keeping it, there are no grounds to hold my deposit. I can prove I paid it. Please return it within 5 working days."
       }
     },
     {
       "tip": {
-        "ru": "Скажите, что будет дальше, если срок пройдёт. Не уступайте давлению.",
-        "kk": "Мерзім өтіп кетсе, не болатынын айтыңыз. Қысымға көнбеңіз.",
-        "en": "Say what happens next if the deadline passes. Do not give in to pressure."
+        "ru": "Жильё возвращают с учётом нормального износа: обычный износ — не ущерб от жильца. Если есть реальные повреждения, пусть арендодатель их подтвердит. Остальное — вернуть в срок, иначе претензия. Не уступайте давлению.",
+        "kk": "Тұрғын үй қалыпты тозуды ескере отырып қайтарылады: әдеттегі тозу жалға алушы келтірген залал емес. Нақты бүлінген нәрсе болса, оны жалға беруші дәлелдесін. Қалғаны мерзімінде қайтарылсын, әйтпесе жазбаша талап жібересіз. Қысымға көнбеңіз.",
+        "en": "A home is returned subject to normal wear and tear: ordinary wear is not damage caused by the tenant. If there is real damage, the landlord has to prove it. Everything else must be returned on time, or you send a formal claim. Don't give in to pressure."
       },
       "phrase": {
-        "ru": "Если к этому сроку залога не будет, я обращусь в юридическую клинику, чтобы составить претензию.",
-        "kk": "Осы мерзімге дейін кепіл қайтарылмаса, шағым жазу үшін заң клиникасына жүгінемін.",
-        "en": "If the deposit isn't returned by then, I'll go to a legal clinic to prepare a formal claim."
+        "ru": "Нормальный износ квартиры — это не ущерб с моей стороны. Если есть повреждения по моей вине, пришлите их перечень и подтверждение расходов, я их рассмотрю. Остальную сумму прошу вернуть в течение 5 рабочих дней. Если этого не будет, я направлю письменную претензию, а затем обращусь в суд.",
+        "kk": "Пәтердің қалыпты тозуы — менің тарапымнан келтірілген залал емес. Менің кесірімнен бүлінген нәрсе болса, тізімін және шығынды растайтын құжаттарды жіберіңіз, қарастырамын. Қалған соманы 5 жұмыс күні ішінде қайтаруыңызды сұраймын. Олай болмаса, жазбаша талап (претензия) жіберіп, кейін сотқа жүгінемін.",
+        "en": "Normal wear and tear isn't damage on my part. If there is damage I caused, send me a list of it and proof of the costs, and I'll consider it. Please return the rest within 5 working days. If that doesn't happen, I'll send a formal written claim and then go to court."
       }
     }
   ],
