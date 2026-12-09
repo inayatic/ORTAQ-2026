@@ -115,5 +115,13 @@
   "pick_sub": "Tap a situation. Then choose the difficulty and start.",
   "sheet_level": "Which counterpart?",
   "close": "Close",
-  "start_talk": "Start the conversation"
+  "start_talk": "Start the conversation",
+  "match_title": "Describe your situation",
+  "match_sub": "We will pick a suitable practice from the ready topics.",
+  "match_ph": "For example: my landlady won't return the deposit and says I damaged the wall. Don't write real names or phone numbers.",
+  "match_btn": "Find a practice",
+  "match_busy": "Matching…",
+  "match_found": "Topic found. Choose the difficulty and start.",
+  "match_none": "No suitable topic yet: we have deposit, refund and internship. Pick the closest one below.",
+  "or_pick": "Or pick a ready situation"
 }

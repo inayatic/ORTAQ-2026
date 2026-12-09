@@ -40,11 +40,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
         </ol>
       </section>
 
-      <section className="mt-6" aria-labelledby="pick">
-        <h2 id="pick" className="text-xl font-bold">
-          {t.pick_title}
-        </h2>
-        <p className="text-sm text-slate-700">{t.pick_sub}</p>
+      <section className="mt-6" aria-label={t.pick_title}>
         <Picker
           lang={lang}
           t={t}

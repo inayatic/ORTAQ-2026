@@ -12,6 +12,39 @@ export default function Picker({ items, lang, t }: { items: Item[]; lang: Lang; 
   const [open, setOpen] = useState<Item | null>(null);
   const [level, setLevel] = useState<Level>("soft");
   const sheet = useRef<HTMLDivElement>(null);
+  const [desc, setDesc] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const [err, setErr] = useState("");
+  const [matched, setMatched] = useState(false);
+
+  async function match(e: React.FormEvent) {
+    e.preventDefault();
+    if (busy || !desc.trim()) return;
+    setBusy(true);
+    setErr("");
+    setNote("");
+    try {
+      const res = await fetch("/api/match", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: desc, lang }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErr(t[data.error === "injection" ? "err_injection" : data.error === "rate_limited" ? "err_rate" : "err_generic"]);
+        return;
+      }
+      const found = items.find((i) => i.id === data.scenarioId);
+      if (!found) return setNote(t.match_none);
+      try {
+        sessionStorage.setItem(`ortaq:ctxin:${found.id}`, desc.trim());
+      } catch {}
+      setMatched(true);
+      setNote(t.match_found);
+      setOpen(found);
+    } catch {
+      setErr(t.err_generic);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -23,12 +56,46 @@ export default function Picker({ items, lang, t }: { items: Item[]; lang: Lang; 
 
   return (
     <>
-      <ul className="mt-4 space-y-3">
+      <form onSubmit={match} className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <h2 className="text-lg font-bold">{t.match_title}</h2>
+        <p className="text-sm text-slate-700">{t.match_sub}</p>
+        <label className="sr-only" htmlFor="desc">
+          {t.match_title}
+        </label>
+        <textarea
+          id="desc"
+          value={desc}
+          maxLength={500}
+          rows={3}
+          placeholder={t.match_ph}
+          onChange={(e) => setDesc(e.target.value)}
+          className="mt-2 w-full rounded-xl border-2 border-slate-300 bg-white p-3 focus:border-brand-700"
+        />
+        <button disabled={busy || !desc.trim()} className={`${btn.primary} mt-2 w-full`}>
+          {busy ? t.match_busy : `${t.match_btn} →`}
+        </button>
+        {err && (
+          <p role="alert" className="mt-2 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-800">
+            {err}
+          </p>
+        )}
+        {note && (
+          <p role="status" className="mt-2 rounded-xl bg-sky-50 px-3 py-2 text-sm text-sky-900">
+            {note}
+          </p>
+        )}
+      </form>
+
+      <h2 className="mt-6 text-lg font-bold">{t.or_pick}</h2>
+      <ul className="mt-2 space-y-3">
         {items.map((s) => (
           <li key={s.id}>
             <button
               type="button"
-              onClick={() => setOpen(s)}
+              onClick={() => {
+                setMatched(false);
+                setOpen(s);
+              }}
               className="flex min-h-16 w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm hover:border-brand-700"
             >
               <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-2xl">
@@ -66,6 +133,7 @@ export default function Picker({ items, lang, t }: { items: Item[]; lang: Lang; 
                 {t.close}
               </button>
             </div>
+            {matched && <p className="mt-2 rounded-xl bg-sky-50 px-3 py-2 text-sm text-sky-900">{t.match_found}</p>}
             <p className="mt-2 text-sm">
               <b>{t.goal}:</b> {open.goal}
             </p>
