@@ -130,9 +130,9 @@
         "en": "Say what happens next if the deadline passes. Do not give in to pressure."
       },
       "phrase": {
-        "ru": "Если залог не будет возвращён в этот срок, я подам письменное заявление и обращусь в юридическую клинику.",
-        "kk": "Кепілақы осы мерзімде қайтарылмаса, жазбаша өтініш беріп, заң клиникасына жүгінемін.",
-        "en": "If the deposit is not returned by then, I will file a written request and contact a legal clinic."
+        "ru": "Если к этому сроку залога не будет, я обращусь в юридическую клинику, чтобы составить претензию.",
+        "kk": "Осы мерзімге дейін кепіл қайтарылмаса, шағым жазу үшін заң клиникасына жүгінемін.",
+        "en": "If the deposit isn't returned by then, I'll go to a legal clinic to prepare a formal claim."
       }
     }
   ],
