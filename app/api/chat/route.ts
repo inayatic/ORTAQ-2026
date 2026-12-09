@@ -39,7 +39,8 @@ export async function POST(req: Request) {
   let r: IteratorResult<string>;
   try {
     r = await it.next();
-  } catch {
+  } catch (e) {
+    console.error("llm_failed:", e instanceof Error ? e.message : "unknown"); // без текста диалога
     return fail("llm_failed", 502);
   }
 
