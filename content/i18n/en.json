@@ -110,5 +110,10 @@
   "send_reply": "Send reply",
   "ctx_title": "Your own situation (optional)",
   "ctx_ph": "For example: the landlord says he will deduct for cleaning, I have no contract, our messages are in a messenger. Don't write real names or phone numbers.",
-  "ctx_note": "The counterpart will adapt to your details. Legal norms in the review still come only from the reference."
+  "ctx_note": "The counterpart will adapt to your details. Legal norms in the review still come only from the reference.",
+  "pick_title": "Which conversation do you want to practise?",
+  "pick_sub": "Tap a situation. Then choose the difficulty and start.",
+  "sheet_level": "Which counterpart?",
+  "close": "Close",
+  "start_talk": "Start the conversation"
 }

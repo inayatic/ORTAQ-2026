@@ -1,10 +1,10 @@
 import Link from "next/link";
-import Best from "./Best";
+import Picker from "./Picker";
 import Header from "./Header";
-import { Alert, Card, btn } from "./ui";
+import { Alert } from "./ui";
 import LangSync from "@/lib/LangSync";
 import { loadScenarios } from "@/lib/scenarios";
-import { LEVELS, getDict, parseLang } from "@/lib/i18n";
+import { getDict, parseLang } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -40,63 +40,17 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
         </ol>
       </section>
 
-      <section className="mt-6" aria-labelledby="levels">
-        <h2 id="levels" className="font-semibold">
-          {t.level}
+      <section className="mt-6" aria-labelledby="pick">
+        <h2 id="pick" className="text-xl font-bold">
+          {t.pick_title}
         </h2>
-        <dl className="mt-1 space-y-1 text-sm text-slate-700">
-          {LEVELS.map((lv) => (
-            <div key={lv}>
-              <dt className="inline font-medium">{t[`level_${lv}`]}</dt> <dd className="inline">— {t[`level_desc_${lv}`]}</dd>
-            </div>
-          ))}
-        </dl>
+        <p className="text-sm text-slate-700">{t.pick_sub}</p>
+        <Picker
+          lang={lang}
+          t={t}
+          items={loadScenarios().map((s) => ({ id: s.id, icon: s.icon, title: s.title[lang], situation: s.situation[lang], goal: s.student_goal[lang] }))}
+        />
       </section>
-
-      <ul className="mt-4 space-y-3">
-        {loadScenarios().map((s) => (
-          <li key={s.id}>
-            <Card>
-              <div className="flex items-start gap-3">
-                <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-2xl">
-                  {s.icon}
-                </span>
-                <div className="min-w-0">
-                  <h2 className="font-semibold">{s.title[lang]}</h2>
-                  <p className="text-sm text-slate-700">{s.situation[lang]}</p>
-                  <p className="mt-1 text-sm">
-                    <b>{t.goal}:</b> {s.student_goal[lang]}
-                  </p>
-                  <p className="text-sm text-slate-600">{t.scenario_time}</p>
-                  <Best id={s.id} label={t.best_prev} />
-                </div>
-              </div>
-              <form action={`/scenario/${s.id}`} className="mt-3">
-                <input type="hidden" name="lang" value={lang} />
-                <fieldset>
-                  <legend className="mb-1 text-sm font-medium text-slate-600">{t.level}</legend>
-                  <div className="grid grid-cols-3 gap-2">
-                    {LEVELS.map((lv) => (
-                      <label key={lv} className="group cursor-pointer">
-                        <input type="radio" name="level" value={lv} defaultChecked={lv === "soft"} className="peer sr-only" />
-                        <span className="flex min-h-11 items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white px-2 text-center text-sm font-medium peer-checked:border-brand-700 peer-checked:bg-brand-700 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-700">
-                          <span aria-hidden className="hidden group-has-checked:inline">
-                            ✓
-                          </span>
-                          {t[`level_${lv}`]}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <button aria-label={`${t.start}: ${s.title[lang]}`} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
-                  {t.start} →
-                </button>
-              </form>
-            </Card>
-          </li>
-        ))}
-      </ul>
       <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link href={`/stats?lang=${lang}`} className="underline">
           {t.stats_link}
