@@ -32,7 +32,7 @@ export async function* chat(messages: Message[], opts: ChatOptions = {}): AsyncG
     const replies = (opts.mock as string[] | undefined) ?? MOCK_REPLIES;
     const turn = messages.filter((m) => m.role === "user").length;
     // по словам с паузой, чтобы в демо ответ «печатался»
-    for (const w of replies[(turn - 1 + replies.length) % replies.length].split(/(?<= )/)) {
+    for (const w of replies[Math.min(turn, replies.length) - 1].split(/(?<= )/)) {
       yield w;
       await new Promise((r) => setTimeout(r, 25));
     }
