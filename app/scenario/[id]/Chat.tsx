@@ -45,11 +45,12 @@ export default function Chat(p: Props) {
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
   const [goal, setGoal] = useState(false);
-  const [hintsOn, setHintsOn] = useState(p.hintsOn);
+  const hintsOn = p.hintsOn;
+  const [hintOpen, setHintOpen] = useState(false);
   const turns = messages.filter((m) => m.role === "user").length;
   const done = turns >= p.maxTurns;
   const hint =
-    hintsOn && !busy && !done
+    hintsOn && hintOpen && !busy && !done
       ? p.hints[Math.min(turns, p.hints.length - 1)]
       : null;
   const reviewHref = `/scenario/${p.scenarioId}/review?lang=${p.lang}&level=${p.level}`;
@@ -135,16 +136,6 @@ export default function Chat(p: Props) {
             <p className="font-semibold leading-tight">{p.who}</p>
             <p className="text-xs text-slate-600">{t.ai_label}</p>
           </div>
-          <Link
-            href={reviewHref}
-            onClick={(e) => {
-              if (turns < 3 && !window.confirm(t.finish_confirm))
-                e.preventDefault();
-            }}
-            className={`${btn.secondary} px-3 text-sm`}
-          >
-            {t.finish}
-          </Link>
         </div>
         <div className="mt-2 flex items-center gap-2 text-xs text-slate-600">
           <div
@@ -163,14 +154,6 @@ export default function Chat(p: Props) {
           <span>
             {t.turn} {turns} {t.of} {p.maxTurns}
           </span>
-          <button
-            type="button"
-            aria-pressed={hintsOn}
-            onClick={() => setHintsOn(!hintsOn)}
-            className="min-h-9 rounded-full border border-slate-300 px-3 text-xs font-medium"
-          >
-            {hintsOn ? t.hints_on : t.hints_off}
-          </button>
         </div>
       </div>
 
@@ -193,8 +176,9 @@ export default function Chat(p: Props) {
         {messages.map((m, i) => (
           <div
             key={i}
-            className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+            className={`flex flex-col gap-0.5 ${m.role === "user" ? "items-end" : "items-start"}`}
           >
+            <span className="text-xs font-medium text-slate-600">{m.role === "user" ? t.you : p.who}</span>
             <span
               className={`max-w-[85%] break-words rounded-2xl px-4 py-2 ${m.role === "user" ? "rounded-br-sm bg-brand-700 text-white" : "rounded-bl-sm border border-slate-200 bg-white"}`}
             >
@@ -237,7 +221,7 @@ export default function Chat(p: Props) {
 
       <div className="sticky bottom-0 -mx-4 mt-3 border-t border-slate-200 bg-white/95 px-4 pt-2 backdrop-blur">
         {hint && (
-          <div className="max-h-48 overflow-y-auto rounded-xl bg-violet-50 p-3 text-sm text-violet-950">
+          <div className="max-h-40 overflow-y-auto rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
             <p>
               <b>{t.hint_title}:</b> {hint.tip}
             </p>
@@ -251,16 +235,16 @@ export default function Chat(p: Props) {
                 } catch {}
                 input.current?.focus();
               }}
-              className="mt-2 min-h-10 rounded-xl border border-violet-300 bg-white px-3 font-medium"
+              className="mt-2 min-h-10 rounded-xl border border-amber-400 bg-white px-3 font-medium"
             >
               {t.hint_use}
             </button>
           </div>
         )}
 
-        <form onSubmit={send} className="flex gap-2 py-2">
-          <label className="sr-only" htmlFor="msg">
-            {t.placeholder}
+        <form onSubmit={send} className="py-2">
+          <label className="mb-1 block text-sm font-semibold" htmlFor="msg">
+            {t.your_reply}
           </label>
           <input
             id="msg"
@@ -270,12 +254,34 @@ export default function Chat(p: Props) {
             placeholder={t.placeholder}
             disabled={busy || done}
             autoComplete="off"
-            className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3"
+            className="min-h-12 w-full rounded-xl border-2 border-brand-700 bg-white px-3"
           />
-          <button disabled={busy || done} className={btn.primary}>
-            {t.send}
+          <button disabled={busy || done} className={`${btn.primary} mt-2 w-full`}>
+            {t.send_reply} →
           </button>
         </form>
+        <div className="flex gap-2 pb-3">
+          {hintsOn && !done && (
+            <button
+              type="button"
+              aria-expanded={hintOpen}
+              onClick={() => setHintOpen(!hintOpen)}
+              className="min-h-11 flex-1 rounded-xl border border-amber-300 bg-amber-50 px-2 text-sm font-medium text-amber-950"
+            >
+              {hintOpen ? t.hint_hide : t.hint_show}
+            </button>
+          )}
+          <Link
+            href={reviewHref}
+            onClick={(e) => {
+              if (turns < 3 && !window.confirm(t.finish_confirm))
+                e.preventDefault();
+            }}
+            className={`${btn.secondary} flex-1 px-2 text-center text-sm`}
+          >
+            {t.finish_review}
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -74,7 +74,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
               <form action={`/scenario/${s.id}`} className="mt-3">
                 <input type="hidden" name="lang" value={lang} />
                 <fieldset>
-                  <legend className="sr-only">{t.level}</legend>
+                  <legend className="mb-1 text-sm font-medium text-slate-600">{t.level}</legend>
                   <div className="grid grid-cols-3 gap-2">
                     {LEVELS.map((lv) => (
                       <label key={lv} className="group cursor-pointer">
@@ -90,7 +90,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
                   </div>
                 </fieldset>
                 <button aria-label={`${t.start}: ${s.title[lang]}`} className={`${btn.primary} mt-3 w-full sm:w-auto`}>
-                  {t.start}
+                  {t.start} →
                 </button>
               </form>
             </Card>
